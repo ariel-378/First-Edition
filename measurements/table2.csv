@@ -1,0 +1,7 @@
+system,page,preset,url,lighthouse,perf,a11y,best_practices,seo,cls,transfer_kb,requests,runs
+fe,p1,desktop,http://localhost:8080/index.html,12.8.2,100,100,96,100,0.000,282,38,3
+fe,p1,mobile,http://localhost:8080/index.html,12.8.2,93,100,96,100,0.000,281,37,3
+fe,p2,desktop,http://localhost:8080/news.html,12.8.2,100,100,100,100,0.000,312,36,3
+fe,p2,mobile,http://localhost:8080/news.html,12.8.2,92,100,100,100,0.000,312,36,3
+fe,p3,desktop,http://localhost:8080/stories/science-wing-opens.html,12.8.2,100,100,100,100,0.000,289,29,3
+fe,p3,mobile,http://localhost:8080/stories/science-wing-opens.html,12.8.2,92,100,100,100,0.000,289,29,3
