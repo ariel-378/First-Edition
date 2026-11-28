@@ -1,1 +1,5 @@
 lighthouse 12.8.2; chromium Google Chrome for Testing 153.0.8010.12 ; 2026-11-28T20:42:14Z; cloud container, served via python http.server on localhost
+lighthouse 12.8.2  chrome unknown  2026-11-28T20:51:53Z
+lighthouse 12.8.2  chrome unknown  2026-11-28T20:55:14Z
+lighthouse 12.8.2  chrome unknown  2026-11-28T21:00:58Z
+lighthouse 12.8.2  chrome unknown  2026-11-28T21:04:19Z
