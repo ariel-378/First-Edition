@@ -3,3 +3,5 @@ lighthouse 12.8.2  chrome unknown  2026-11-28T20:51:53Z
 lighthouse 12.8.2  chrome unknown  2026-11-28T20:55:14Z
 lighthouse 12.8.2  chrome unknown  2026-11-28T21:00:58Z
 lighthouse 12.8.2  chrome unknown  2026-11-28T21:04:19Z
+lighthouse 12.8.2  chrome unknown  2026-12-13T15:53:05Z
+Mac runs (fe-live, wp, sno, hugo, fe500): HeadlessChrome/158.0.0.0 on macOS, per environment.hostUserAgent in each JSON
