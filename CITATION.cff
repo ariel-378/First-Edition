@@ -30,7 +30,7 @@ keywords:
 authors:
   - family-names: Pollard
     given-names: Ariel L.
-    affiliation: "Maret School, Washington, DC"
+    affiliation: "Independent researcher, Washington, DC"
     orcid: "https://orcid.org/0009-0002-5287-7579"
 preferred-citation:
   type: report
@@ -38,7 +38,7 @@ preferred-citation:
   authors:
     - family-names: Pollard
       given-names: Ariel L.
-      affiliation: "Maret School, Washington, DC"
+      affiliation: "Independent researcher, Washington, DC"
       orcid: "https://orcid.org/0009-0002-5287-7579"
   publisher:
     name: Zenodo
