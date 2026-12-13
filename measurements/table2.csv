@@ -11,6 +11,12 @@ fe-live,p2,desktop,https://ariel-378.github.io/First-Edition/news.html,12.8.2,10
 fe-live,p2,mobile,https://ariel-378.github.io/First-Edition/news.html,12.8.2,100,100,100,100,0.000,129,36,3
 fe-live,p3,desktop,https://ariel-378.github.io/First-Edition/stories/science-wing-opens.html,12.8.2,100,100,100,100,0.000,120,29,3
 fe-live,p3,mobile,https://ariel-378.github.io/First-Edition/stories/science-wing-opens.html,12.8.2,100,100,100,100,0.000,120,29,3
+fe500,p1,desktop,https://ariel-378.github.io/First-Edition-archive-500/,12.8.2,100,100,100,100,0.000,343,43,3
+fe500,p1,mobile,https://ariel-378.github.io/First-Edition-archive-500/,12.8.2,94,100,100,100,0.000,342,38,3
+fe500,p2,desktop,https://ariel-378.github.io/First-Edition-archive-500/news.html,12.8.2,100,100,100,100,0.000,321,37,3
+fe500,p2,mobile,https://ariel-378.github.io/First-Edition-archive-500/news.html,12.8.2,95,100,100,100,0.000,321,37,3
+fe500,p3,desktop,https://ariel-378.github.io/First-Edition-archive-500/stories/story-308-spring-council-straight-voted-spring-opening-the-for-new-its-club-for-.html,12.8.2,100,100,100,100,0.000,311,29,3
+fe500,p3,mobile,https://ariel-378.github.io/First-Edition-archive-500/stories/story-308-spring-council-straight-voted-spring-opening-the-for-new-its-club-for-.html,12.8.2,95,100,100,100,0.000,311,29,3
 hugo,p1,desktop,https://rooms.netlify.app/,12.8.2,100,61,100,82,0.000,601,20,3
 hugo,p1,mobile,https://rooms.netlify.app/,12.8.2,99,61,100,82,0.000,601,20,3
 hugo,p2,desktop,https://rooms.netlify.app/posts/,12.8.2,100,57,100,82,0.000,46,15,3
