@@ -7,7 +7,7 @@ Every number in the manuscript's §6 traces to one of these, with a dated log.
 | `make-synthetic-wxr.mjs N > export.xml` | Synthetic WordPress WXR export of N posts (fixed seed) for importer validation (§6.4) | anywhere with Node 20+ |
 | `axe-jsdom.mjs` | axe-core violation counts for the four reader pages in jsdom (§6.2, First Edition column only) | after `npm ci` |
 | `measure-lighthouse.sh <system> <home> <section> <story>` | Lighthouse 12.8.2 desktop+mobile, 3 runs each, raw JSON per run (§6.2) | one machine, one network, Chrome installed; once per system |
-| `lighthouse-table.mjs measurements/` | `measurements/table2.csv`, medians per cell | after the runs |
+| `lighthouse-table.mjs measurements/` | `measurements/table2.csv`, score medians per cell, and `measurements/table2b.csv`, the metric medians beneath them (LCP, FCP, TBT, Speed Index, TTI; ms) | after the runs |
 
 Importer validation as run on 2026-11-11 (fresh clone of v1.1.0, Node 22.23.4):
 
