@@ -61,7 +61,7 @@ everything back.
 
 ## Who uses it
 
-- A student newspaper at a K-12 school in Washington, DC — approved by the
+- **The Woodley Leaves**, Maret School (Washington, DC) — approved by the
   school; Finalsite deployment in progress.
 
 Running First Edition at your school? Open an issue and it will be added here.
