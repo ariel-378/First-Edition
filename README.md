@@ -62,7 +62,7 @@ everything back.
 ## Who uses it
 
 - **The Woodley Leaves**, Maret School (Washington, DC) — approved by the
-  school; Finalsite deployment in progress.
+  school; standalone deployment planned.
 
 Running First Edition at your school? Open an issue and it will be added here.
 
