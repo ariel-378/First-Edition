@@ -3,6 +3,14 @@
 All notable changes to First Edition are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Unreleased
+
+- **Fixed:** a section's lead story with no photo left an empty, unnamed link on
+  the page (Lighthouse accessibility 94 on the section page). The picture link
+  is now hidden from assistive technology and the tab order, as the smaller
+  cards already were. Found Dec. 31, 2026 on the first story published without
+  a photo. Tests: 1,180 → 1,183 checks.
+
 ## 1.2.0 — Dec. 29, 2026 — fixes found by testing an inherited archive
 
 - **Fixed:** with shared editing on, two editors who each added a different

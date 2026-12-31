@@ -45,7 +45,7 @@
           <h2><a href="${href(a)}">${escapeHtml(a.title)}</a></h2>
           ${deckHtml(a)}
         </div>
-        <a class="sec-lead-media" href="${href(a)}">${thumbHtml(a)}</a>
+        <a class="sec-lead-media" href="${href(a)}" aria-hidden="true" tabindex="-1">${thumbHtml(a)}</a>
       </article>`;
   }
   function cardHtml(a) {
