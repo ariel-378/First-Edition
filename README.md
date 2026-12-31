@@ -97,8 +97,11 @@ pages. See [tests/README.md](tests/README.md).
 The badge is the software's all-versions DOI (10.5281/zenodo.23445561), which always
 resolves to the latest release. Each release also has its own DOI; cite the one you used.
 
-Software: Pollard, A. L. (2026). *First Edition* (Version 1.1.1) [Computer software].
-Zenodo. https://doi.org/10.5281/zenodo.24636089
+Software: Pollard, A. L. (2026). *First Edition* (Version 1.2.1) [Computer software].
+Zenodo. https://doi.org/10.5281/zenodo.25849700
+
+Earlier versions: 1.2.0, https://doi.org/10.5281/zenodo.25849663; 1.1.1 (the release
+measured in the article), https://doi.org/10.5281/zenodo.24636089
 
 Report (design, architecture, tests, measurements): Pollard, A. L. (2026). *First Edition:
 a zero-build publishing platform for student newspapers* [Preprint]. Zenodo.
