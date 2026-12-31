@@ -1,0 +1,79 @@
+{
+ "label": "release 1.2.0 (7b247e2), shipped sample content",
+ "tags": [
+  "wcag2a",
+  "wcag2aa",
+  "wcag21a",
+  "wcag21aa",
+  "best-practice"
+ ],
+ "pages": {
+  "404.html": [],
+  "article.html": [],
+  "brackets.html": [],
+  "centerspread.html": [
+   {
+    "rule": "aria-required-children",
+    "impact": "critical",
+    "nodes": 2,
+    "first": "<div class=\"cw-grid\" id=\"grid\" tabindex=\"0\" role=\"grid\" aria-label=\"Mini crossword, 5 by 5 grid. Use arrow keys to navig"
+   },
+   {
+    "rule": "aria-required-parent",
+    "impact": "critical",
+    "nodes": 25,
+    "first": "<div class=\"cw-cell in-word selected\" data-row=\"0\" data-col=\"0\" role=\"gridcell\" aria-label=\"Row 1, column 1, empty, sele"
+   },
+   {
+    "rule": "label-content-name-mismatch",
+    "impact": "serious",
+    "nodes": 4,
+    "first": "<div class=\"cw-cell\" data-row=\"1\" data-col=\"0\" role=\"gridcell\" aria-label=\"Row 2, column 1, empty\"><span class=\"num\" ari"
+   }
+  ],
+  "features.html": [
+   {
+    "rule": "link-name",
+    "impact": "serious",
+    "nodes": 1,
+    "first": "<a class=\"sec-lead-media\" href=\"stories/cafeteria-staff-profile.html\"><div class=\"photo wide\"></div></a>"
+   }
+  ],
+  "index.html": [],
+  "news.html": [],
+  "opinion.html": [
+   {
+    "rule": "link-name",
+    "impact": "serious",
+    "nodes": 1,
+    "first": "<a class=\"sec-lead-media\" href=\"stories/late-bus-editorial.html\"><div class=\"photo wide\"></div></a>"
+   }
+  ],
+  "search.html": [],
+  "section.html": [],
+  "sports.html": [],
+  "staff.html": [],
+  "style.html": [],
+  "tag.html": [],
+  "team.html": [],
+  "video.html": [],
+  "videos.html": [
+   {
+    "rule": "heading-order",
+    "impact": "moderate",
+    "nodes": 1,
+    "first": "<h4>Two board members on the 8:40 vote</h4>"
+   }
+  ],
+  "writer.html": []
+ },
+ "chrome": "159.0.8154.112",
+ "axe": "4.14.1",
+ "pages_checked": 18,
+ "pages_with_violations": [
+  "centerspread.html",
+  "features.html",
+  "opinion.html",
+  "videos.html"
+ ]
+}
