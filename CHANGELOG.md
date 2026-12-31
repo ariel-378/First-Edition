@@ -3,7 +3,7 @@
 All notable changes to First Edition are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## Unreleased
+## 1.2.1 — Dec. 31, 2026 — every reader page passes axe-core
 
 - **Fixed:** a section's lead story with no photo left an empty, unnamed link on
   the page (Lighthouse accessibility 94 on the section page). The picture link
@@ -14,6 +14,13 @@ All notable changes to First Edition are listed here. The format follows
   that page (still headed "Editor Dashboard", now locked). It now returns to
   the front page; on reader pages it stays put. Reported Dec. 31, 2026.
   Tests: 1,183 → 1,195 checks.
+- **Fixed:** the crossword grid had no `row` elements between the grid and its
+  25 squares, each square's accessible name did not begin with its visible clue
+  number, the Connections board was marked as a `grid` of buttons, and
+  video-card titles skipped a heading level; found Dec. 31, 2026 by running
+  axe-core over all 18 reader pages (`tools/axe-reader-pages.py`).
+  Tests: 1,195 → 1,200 checks. The audit file is
+  `measurements/axe-reader-pages-1.2.1.json`.
 
 ## 1.2.0 — Dec. 29, 2026 — fixes found by testing an inherited archive
 
