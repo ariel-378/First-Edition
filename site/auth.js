@@ -55,7 +55,15 @@
     disableEditorPreview() {
       localStorage.removeItem(LS_PREVIEW);
       renderTopbar();
+      // On a dashboard page, leaving preview used to leave you where you were:
+      // still on a page headed "Editor Dashboard", now locked. Go back to the
+      // paper instead. Reader pages stay put.
+      if (/(^|\/)editor(-[a-z]+)?\.html$/.test(location.pathname)) {
+        WLAuth.leaveTo(typeof WL_rootHref === "function" ? WL_rootHref("index.html") : "index.html");
+      }
     },
+    // Separate so a test can watch it without the page actually unloading.
+    leaveTo(url) { location.href = url; },
   };
   window.WLAuth = WLAuth;
 

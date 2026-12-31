@@ -162,5 +162,25 @@ export async function run() {
       `${dated.length} of ${credited.length} credits showed a date`);
   }
 
+  // ===== "Exit editor preview" leaves the dashboard =====
+  //  Clicked on a dashboard page, it used to switch preview off and leave you
+  //  on that same page, still headed "Editor Dashboard" but locked, which reads
+  //  as "exit took me to the dashboard" (reported Dec. 31, 2026). It now goes
+  //  back to the front page. On a reader page it stays where you are.
+  for (const [page, shouldLeave] of [["editor-content.html", true], ["editor-staff.html", true], ["news.html", false]]) {
+    const ctx = await loadPage(page);
+    const win = ctx.window;
+    const went = [];
+    win.WLAuth.leaveTo = (url) => went.push(url);
+    const off = win.document.getElementById("wl-preview-off");
+    check.ok(`${page}: an editor sees "Exit editor preview"`, !!off);
+    if (!off) continue;
+    off.dispatchEvent(new win.MouseEvent("click", { bubbles: true, cancelable: true }));
+    check.equal(`${page}: preview is switched off`, win.localStorage.getItem("wl_preview_role"), null);
+    check.ok(`${page}: the dashboard link is gone from the top bar`, !win.document.querySelector("#wl-account .wl-account-primary"));
+    if (shouldLeave) check.ok(`${page}: goes back to the front page`, went.length === 1 && /(^|\/)index\.html$/.test(went[0]), JSON.stringify(went));
+    else check.equal(`${page}: stays on the page`, went.length, 0);
+  }
+
   return check;
 }

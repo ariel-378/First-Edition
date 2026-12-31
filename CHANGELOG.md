@@ -10,6 +10,10 @@ All notable changes to First Edition are listed here. The format follows
   is now hidden from assistive technology and the tab order, as the smaller
   cards already were. Found Dec. 31, 2026 on the first story published without
   a photo. Tests: 1,180 → 1,183 checks.
+- **Fixed:** "Exit editor preview", clicked on a dashboard page, left you on
+  that page (still headed "Editor Dashboard", now locked). It now returns to
+  the front page; on reader pages it stays put. Reported Dec. 31, 2026.
+  Tests: 1,183 → 1,195 checks.
 
 ## 1.2.0 — Dec. 29, 2026 — fixes found by testing an inherited archive
 
