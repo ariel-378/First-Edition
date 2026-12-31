@@ -205,5 +205,26 @@ export async function run() {
     }
   }
 
+  // ===== A lead story with no photo must not leave an empty link =====
+  //  The section lead wraps its picture in a second link to the story. With no
+  //  photo that link had no text and no label, so a screen reader announced a
+  //  bare "link" and Lighthouse's accessibility score for the page fell to 94
+  //  (found Dec. 31, 2026, on the first story anyone published without a photo).
+  {
+    const ctx = await loadPage("news.html", { storage: { wl_articles_custom: JSON.stringify({
+      "no-photo-lead": { title: "A lead story with no photo", deck: "Nothing to show.", section: "News",
+        byline: "Test Reporter", date: "December 31, 2099", body: ["Text only."] } }) } });
+    const doc = ctx.window.document;
+    const lead = doc.querySelector(".sec-lead");
+    check.ok("the photo-less story is the section lead", !!lead && /no photo/.test(lead.textContent), lead ? lead.textContent.slice(0, 80) : "no lead");
+    const nameless = [...doc.querySelectorAll("a[href]")].filter((a) =>
+      !a.textContent.trim() && !a.getAttribute("aria-label") && !a.querySelector("img[alt]:not([alt=''])") &&
+      a.getAttribute("aria-hidden") !== "true");
+    check.equal("no link on the page is left without a name", nameless.length, 0);
+    const media = doc.querySelector(".sec-lead-media");
+    check.ok("the lead's picture link is hidden from assistive technology and the tab order",
+      !!media && media.getAttribute("aria-hidden") === "true" && media.getAttribute("tabindex") === "-1");
+  }
+
   return check;
 }
