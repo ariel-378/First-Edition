@@ -1,0 +1,13 @@
+baseurl = "http://127.0.0.1:9082/"
+title = "Synthetic Times"
+theme = "newsroom"
+author = "Synthetic Times staff"
+[pagination]
+disableAliases = false
+pagerSize = 10
+path = 'page'
+[permalinks]
+pages = ':contentbasename/'
+[taxonomies]
+category = "categories"
+tag = "tags"

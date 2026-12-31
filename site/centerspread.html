@@ -391,7 +391,7 @@
 
   .cw-grid {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(5, 1fr);
     width: 100%;
     max-width: 420px;
     aspect-ratio: 1 / 1;
@@ -399,6 +399,15 @@
     background: var(--ink);
     gap: 1px;
     user-select: none;
+  }
+  /* Each row is a real element with role="row", as ARIA requires of a grid's
+     children; the cells lay out inside it exactly as they did in the one-level
+     grid. */
+  .cw-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    min-height: 0;
   }
   .cw-cell {
     position: relative;
@@ -1023,7 +1032,7 @@
     </div>
     <div class="cn-flash" id="cn-flash" aria-live="polite"></div>
     <div class="cn-solved" id="cn-solved"></div>
-    <div class="cn-grid" id="cn-grid" role="grid" aria-label="16 words in 4 rows of 4"></div>
+    <div class="cn-grid" id="cn-grid" role="group" aria-label="16 words in 4 rows of 4"></div>
     <div class="cn-controls">
       <button type="button" id="cn-shuffle">Shuffle</button>
       <button type="button" id="cn-deselect">Deselect all</button>
@@ -1333,16 +1342,27 @@ const downStarts = {};
 
 // ===== Render =====
 const gridEl = document.getElementById("grid");
+// The accessible name of a cell must contain its visible text (WCAG 2.5.3,
+// axe label-content-name-mismatch), so the clue number, when there is one,
+// leads the label, and the letter follows the position.
+function cellLabel(r, c, letter, isSelected) {
+  const num = numbers[`${r},${c}`];
+  return `${num ? num + ", " : ""}Row ${r + 1}, column ${c + 1}, ${letter || "empty"}${isSelected ? ", selected" : ""}`;
+}
 function renderGrid() {
   gridEl.innerHTML = "";
   for (let r = 0; r < SIZE; r++) {
+    const rowEl = document.createElement("div");
+    rowEl.className = "cw-row";
+    rowEl.setAttribute("role", "row");
+    gridEl.appendChild(rowEl);
     for (let c = 0; c < SIZE; c++) {
       const cell = document.createElement("div");
       cell.className = "cw-cell";
       cell.dataset.row = r;
       cell.dataset.col = c;
       cell.setAttribute("role", "gridcell");
-      cell.setAttribute("aria-label", `Row ${r + 1}, column ${c + 1}, empty`);
+      cell.setAttribute("aria-label", cellLabel(r, c, "", false));
       const num = numbers[`${r},${c}`];
       if (num) {
         const nEl = document.createElement("span");
@@ -1356,7 +1376,7 @@ function renderGrid() {
       letter.setAttribute("aria-hidden", "true");
       cell.appendChild(letter);
       cell.addEventListener("click", () => onCellClick(r, c));
-      gridEl.appendChild(cell);
+      rowEl.appendChild(cell);
     }
   }
 }
@@ -1429,9 +1449,7 @@ function updateUI() {
     if (wordSet.has(`${r},${c}`)) cell.classList.add("in-word");
     const isSelected = r === selected.row && c === selected.col;
     if (isSelected) cell.classList.add("selected");
-    const letter = grid[r][c] || "empty";
-    const selStr = isSelected ? ", selected" : "";
-    cell.setAttribute("aria-label", `Row ${r + 1}, column ${c + 1}, ${letter}${selStr}`);
+    cell.setAttribute("aria-label", cellLabel(r, c, grid[r][c], isSelected));
   });
 
   // update current clue text
@@ -1529,7 +1547,7 @@ function typeLetter(ch) {
   grid[selected.row][selected.col] = ch.toUpperCase();
   startTimerIfNeeded();
   // clear any "wrong" state on this cell
-  const cell = gridEl.children[selected.row * SIZE + selected.col];
+  const cell = gridEl.querySelector(`.cw-cell[data-row="${selected.row}"][data-col="${selected.col}"]`);
   if (cell) cell.classList.remove("wrong");
   advance();
   updateUI();
@@ -1605,8 +1623,8 @@ document.getElementById("btn-reveal").addEventListener("click", () => {
   usedReveal = true;
   const {row, col} = selected;
   grid[row][col] = SOLUTION[row][col];
-  const cell = gridEl.children[row * SIZE + col];
-  cell.classList.remove("wrong");
+  const cell = gridEl.querySelector(`.cw-cell[data-row="${row}"][data-col="${col}"]`);
+  if (cell) cell.classList.remove("wrong");
   updateUI();
   checkWin();
 });

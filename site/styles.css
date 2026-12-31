@@ -1445,7 +1445,7 @@ a.byline-tag:hover { border-color: var(--ink); text-decoration: none; }
   text-decoration: none;
   transform: translateY(-2px);
 }
-.video-card:hover h4 { text-decoration: underline; }
+.video-card:hover h3, .video-card:hover h4 { text-decoration: underline; }
 
 .video-thumb {
   position: relative;
@@ -1492,7 +1492,7 @@ a.byline-tag:hover { border-color: var(--ink); text-decoration: none; }
 .video-body {
   padding: 10px 0 0;
 }
-.video-body h4 {
+.video-body h3, .video-body h4 {
   font-family: var(--font-serif);
   font-size: 17px;
   line-height: 1.25;
