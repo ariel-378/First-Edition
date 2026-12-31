@@ -176,7 +176,9 @@ export async function run() {
     const videoId = Object.keys(seed.window.WL_VIDEOS || {})[0];
     seed.close();
 
-    const cases = [["index.html", ""], ["news.html", ""], ["section.html", "?name=Sports"]];
+    // videos.html is included because the Dec. 31, 2026 all-pages axe run
+    // found its video cards headed h4 directly under the page's h2.
+    const cases = [["index.html", ""], ["news.html", ""], ["section.html", "?name=Sports"], ["videos.html", ""]];
     if (articleId) cases.push(["article.html", `?id=${encodeURIComponent(articleId)}`]);
     if (videoId) cases.push(["video.html", `?id=${encodeURIComponent(videoId)}`]);
     for (const [page, query] of cases) {
@@ -185,6 +187,18 @@ export async function run() {
       check.ok(`${page}${query}: headings never skip a level`, seq.length > 1 && skips(seq) === 0, `levels: ${seq.join(" ")}`);
       ctx.close();
     }
+  }
+
+  // ===== Grids are grids =====
+  // The Dec. 31, 2026 axe run flagged the Connections tiles: sixteen buttons
+  // under role="grid", which ARIA reserves for row/gridcell structures. The
+  // tiles are a group of buttons and are labelled as one; the only element
+  // that keeps role="grid" is the crossword, whose children are rows.
+  {
+    const src = fs.readFileSync(path.join(SITE, "centerspread.html"), "utf8");
+    const grids = src.match(/<[^>]*role="grid"[^>]*>/g) || [];
+    check.ok("centerspread has exactly one role=grid element, the crossword",
+      grids.length === 1 && /id="grid"/.test(grids[0]), grids.join(" "));
   }
 
   // ===== The splash never fades to a translucent background =====

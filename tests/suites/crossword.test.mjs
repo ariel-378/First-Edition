@@ -55,7 +55,21 @@ export async function run() {
   // ===== The first click reads across, the way every crossword does =====
   {
     const p = await setup();
-    check.equal("the grid renders 25 squares", p.grid.children.length, 25);
+    // The Dec. 31, 2026 all-pages axe run flagged the grid: role="grid" had
+    // gridcell children with no row between them (aria-required-children,
+    // aria-required-parent), and a numbered square's visible "1" was missing
+    // from its accessible name (label-content-name-mismatch). The squares now
+    // sit in five role="row" elements and the clue number leads the label.
+    const cells = p.grid.querySelectorAll('[role="gridcell"]');
+    check.equal("the grid renders 25 squares", cells.length, 25);
+    check.equal("the squares sit in five rows", p.grid.querySelectorAll(':scope > [role="row"]').length, 5);
+    check.ok("every square's parent is a row",
+      [...cells].every(c => c.parentElement.getAttribute("role") === "row"));
+    const numbered = [...cells].filter(c => c.querySelector(".num"));
+    check.ok("a numbered square's label starts with its visible number",
+      numbered.length > 0 && numbered.every(c =>
+        c.getAttribute("aria-label").startsWith(c.querySelector(".num").textContent + ",")),
+      numbered.map(c => c.getAttribute("aria-label")).join(" | "));
 
     p.ctx.click(p.cell(0, 0));
     check.ok("clicking the first square gives an Across clue, not Down",
